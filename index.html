@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Offer Comparison Calculator — Total Comp, Effective Hourly Rate &amp; Net Value (Free)</title>
+<meta name="description" content="Compare 2–3 job offers side by side: total compensation, effective hourly rate including commute time, and net value after commuting costs. Free, no signup, 100% in your browser.">
+<meta name="keywords" content="job offer comparison calculator, total compensation calculator, effective hourly rate calculator, salary comparison tool, 401k match calculator, commute cost calculator, RSU signing bonus, offer comparison spreadsheet">
+<meta name="author" content="OfferLens">
+<meta name="robots" content="index, follow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3f5fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070c17" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://94cube-sys.github.io/job-offer-comparison-calculator/">
+<meta property="og:url" content="https://94cube-sys.github.io/job-offer-comparison-calculator/">
+<meta property="og:image" content="https://94cube-sys.github.io/job-offer-comparison-calculator/preview.png">
+<meta property="og:site_name" content="OfferLens">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Job Offer Comparison Calculator — Total Comp, Effective Hourly Rate &amp; Net Value">
+<meta property="og:description" content="Which offer actually pays more? Compare up to 3 job offers on total comp, real hourly rate (commute included) and net value — free, instant, private.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://94cube-sys.github.io/job-offer-comparison-calculator/preview.png">
+<meta name="twitter:title" content="Job Offer Comparison Calculator (Free)">
+<meta name="twitter:description" content="Compare job offers on total comp, effective hourly rate with commute, and net value. No signup.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230d9488'/%3E%3Cstop offset='1' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M14 46V18h7v21h11v7H14zm21 0V31h7v8h8V18h7v28H35z' fill='%23fff'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Job Offer Comparison Calculator",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "description": "Free calculator that compares 2–3 job offers side by side: total compensation (base, bonus, RSU, signing bonus, 401(k) match), effective hourly rate including commute time, and net value after commuting costs.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Compare up to 3 job offers side by side",
+    "Total compensation including bonus, RSU, signing bonus and 401(k) match",
+    "Effective hourly rate including annual commute hours",
+    "Net value after annual commuting costs",
+    "Winner badges and comparison bars"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"How is total compensation calculated?","acceptedAnswer":{"@type":"Answer","text":"Total Compensation = base salary + bonus (base × bonus %) + annual RSU or stock value + signing bonus + employer 401(k) match (base × match %). All values are entered as annual USD amounts."}},
+    {"@type":"Question","name":"What is effective hourly rate and why include commute time?","acceptedAnswer":{"@type":"Answer","text":"Effective hourly rate is total compensation divided by the hours you actually commit: (260 workdays − PTO days) × 8 hours + annual commute hours (in-office days × 52 weeks × 2 × one-way commute minutes ÷ 60). It shows what each hour of your life pays, so a higher salary with a long commute can lose to a lower one."}},
+    {"@type":"Question","name":"How is net value different from total compensation?","acceptedAnswer":{"@type":"Answer","text":"Net value subtracts the annual out-of-pocket commuting cost (in-office days × 52 weeks × round-trip cost per office day) from total compensation. It is the value left after paying to get to work."}},
+    {"@type":"Question","name":"Does the calculator include taxes?","acceptedAnswer":{"@type":"Answer","text":"No. It compares offers on a pre-tax basis so the numbers stay comparable. Tax differs by country, state and filing status — use the same assumption for every offer. This tool is an estimate, not financial or tax advice."}},
+    {"@type":"Question","name":"Is my data sent anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The calculator is a single HTML file with no server, no CDN and no analytics. All calculations run in your browser, and an optional share link encodes your inputs in the URL itself."}},
+    {"@type":"Question","name":"Is there a spreadsheet version for the whole job search?","acceptedAnswer":{"@type":"Answer","text":"Yes. The 2027 Job Search & Offer Command Center is a $13 Excel + Google Sheets workbook with 5 tabs: Dashboard, Application Pipeline, Interview & STAR Bank, Offer Comparison and Networking & Contacts. Launch code OFFER2027 takes 25% off."}}
+  ]
+}
+</script>
+<style>
+/* ============ Design tokens ============ */
+:root{
+  --bg:#f3f5fb; --surface:#ffffff; --surface-2:#f8fafe; --surface-3:#eef2f9;
+  --text:#0b1424; --text-2:#37445e; --muted:#67748e;
+  --border:#e1e7f1; --border-strong:#c8d1e2;
+  --accent:#0d9488; --accent-2:#4f46e5; --accent-soft:rgba(13,148,136,.10);
+  --good:#047857; --good-soft:rgba(5,150,105,.10);
+  --warn:#b45309; --warn-soft:rgba(217,119,6,.12);
+  --a:#0d9488; --a-soft:rgba(13,148,136,.12);
+  --b:#4f46e5; --b-soft:rgba(79,70,229,.12);
+  --c:#c2410c; --c-soft:rgba(194,65,12,.12);
+  --track:#e9edf6;
+  --shadow: 0 1px 2px rgba(15,23,42,.04), 0 18px 42px -22px rgba(15,23,42,.22);
+  --shadow-sm: 0 1px 2px rgba(15,23,42,.05);
+  --grad: linear-gradient(120deg,#0d9488 0%, #0891b2 48%, #4f46e5 100%);
+  --glow-1: rgba(13,148,136,.12); --glow-2: rgba(79,70,229,.10);
+  --radius: 20px;
+}
+@media (prefers-color-scheme: dark){
+  :root[data-theme="auto"]{
+    --bg:#070c17; --surface:#0f172a; --surface-2:#0b1324; --surface-3:#17223a;
+    --text:#eef3fb; --text-2:#b6c2d8; --muted:#8a97b2;
+    --border:#1d2a44; --border-strong:#2c3d60;
+    --accent:#2dd4bf; --accent-2:#818cf8; --accent-soft:rgba(45,212,191,.12);
+    --good:#34d399; --good-soft:rgba(52,211,153,.12);
+    --warn:#fbbf24; --warn-soft:rgba(251,191,36,.12);
+    --a:#2dd4bf; --a-soft:rgba(45,212,191,.14);
+    --b:#818cf8; --b-soft:rgba(129,140,248,.15);
+    --c:#fb923c; --c-soft:rgba(251,146,60,.15);
+    --track:#1a2742;
+    --shadow: 0 1px 2px rgba(0,0,0,.35), 0 24px 48px -22px rgba(0,0,0,.75);
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.4);
+    --grad: linear-gradient(120deg,#34d399 0%, #38bdf8 48%, #818cf8 100%);
+    --glow-1: rgba(45,212,191,.10); --glow-2: rgba(129,140,248,.12);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#070c17; --surface:#0f172a; --surface-2:#0b1324; --surface-3:#17223a;
+  --text:#eef3fb; --text-2:#b6c2d8; --muted:#8a97b2;
+  --border:#1d2a44; --border-strong:#2c3d60;
+  --accent:#2dd4bf; --accent-2:#818cf8; --accent-soft:rgba(45,212,191,.12);
+  --good:#34d399; --good-soft:rgba(52,211,153,.12);
+  --warn:#fbbf24; --warn-soft:rgba(251,191,36,.12);
+  --a:#2dd4bf; --a-soft:rgba(45,212,191,.14);
+  --b:#818cf8; --b-soft:rgba(129,140,248,.15);
+  --c:#fb923c; --c-soft:rgba(251,146,60,.15);
+  --track:#1a2742;
+  --shadow: 0 1px 2px rgba(0,0,0,.35), 0 24px 48px -22px rgba(0,0,0,.75);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.4);
+  --grad: linear-gradient(120deg,#34d399 0%, #38bdf8 48%, #818cf8 100%);
+  --glow-1: rgba(45,212,191,.10); --glow-2: rgba(129,140,248,.12);
+}
+
+/* ============ Base ============ */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+body{
+  margin:0; min-height:100vh; color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans","Noto Sans","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic","DejaVu Sans",sans-serif;
+  font-size:15.5px; line-height:1.55;
+  background:
+    radial-gradient(1100px 560px at 88% -8%, var(--glow-1), transparent 62%),
+    radial-gradient(900px 520px at -8% 4%, var(--glow-2), transparent 60%),
+    var(--bg);
+  transition: background-color .2s ease, color .2s ease;
+}
+a{color:var(--accent-2); text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit; color:inherit}
+input{font:inherit; color:var(--text)}
+.wrap{width:min(1180px, 100% - 32px); margin-inline:auto}
+.sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+
+/* ============ Header ============ */
+.site-header{
+  position:sticky; top:0; z-index:30;
+  background:color-mix(in srgb, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.header-in{display:flex; align-items:center; justify-content:space-between; gap:14px; height:62px}
+.brand{display:flex; align-items:center; gap:10px; color:var(--text); font-weight:800; letter-spacing:-.02em}
+.brand:hover{text-decoration:none}
+.brand-mark{width:32px; height:32px; border-radius:9px; background:var(--grad); display:grid; place-items:center; color:#fff; font-size:15px; font-weight:900; box-shadow:var(--shadow-sm)}
+.brand-name{font-size:17px}
+.brand-sub{font-size:12px; font-weight:600; color:var(--muted); margin-left:2px; display:none}
+@media (min-width:560px){ .brand-sub{display:inline} }
+.nav{display:flex; align-items:center; gap:6px}
+.nav a{color:var(--text-2); font-weight:600; font-size:13.5px; padding:8px 10px; border-radius:9px}
+.nav a:hover{background:var(--surface-3); text-decoration:none}
+.nav a.nav-cta{background:var(--text); color:var(--bg); padding:8px 13px}
+.nav a.nav-cta:hover{opacity:.9}
+@media (max-width:720px){ .nav a.hide-sm{display:none} .brand-name{font-size:15.5px} }
+.theme-btn{
+  width:38px; height:38px; border-radius:10px; border:1px solid var(--border);
+  background:var(--surface); cursor:pointer; display:grid; place-items:center; font-size:16px;
+  box-shadow:var(--shadow-sm);
+}
+.theme-btn:hover{border-color:var(--border-strong)}
+
+/* ============ Hero ============ */
+.hero{padding:54px 0 20px; text-align:center; position:relative}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px; font-size:11.5px; font-weight:800; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--accent); background:var(--accent-soft);
+  padding:7px 13px; border-radius:999px;
+}
+.hero h1{font-size:clamp(32px, 5.2vw, 56px); line-height:1.06; letter-spacing:-.035em; margin:18px auto 14px; max-width:900px; font-weight:850}
+.grad-text{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+.hero .lede{max-width:680px; margin:0 auto; color:var(--text-2); font-size:clamp(15px, 2vw, 18px)}
+.hero-chips{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:22px auto 0}
+.hero-chip{
+  display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:600; color:var(--text-2);
+  background:var(--surface); border:1px solid var(--border); border-radius:999px; padding:7px 13px; box-shadow:var(--shadow-sm);
+}
+.hero-chip i{width:8px; height:8px; border-radius:50%; display:inline-block}
+.hero-chip i.a{background:var(--a)} .hero-chip i.b{background:var(--b)} .hero-chip i.c{background:var(--c)}
+
+/* ============ Sections ============ */
+main{padding-bottom:40px}
+section.block{padding:30px 0 6px}
+.sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:16px}
+.sec-head h2{font-size:clamp(22px, 3vw, 30px); letter-spacing:-.025em; margin:0; font-weight:820}
+.sec-head p{margin:4px 0 0; color:var(--muted); font-size:14px}
+.toolbar{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  border:1px solid var(--border); background:var(--surface); color:var(--text-2);
+  padding:9px 14px; border-radius:11px; font-size:13px; font-weight:700; cursor:pointer; box-shadow:var(--shadow-sm);
+  transition:border-color .15s ease, transform .05s ease;
+}
+.btn:hover{border-color:var(--border-strong)}
+.btn:active{transform:translateY(1px)}
+.switch{display:inline-flex; align-items:center; gap:9px; font-size:13.5px; font-weight:700; color:var(--text-2); cursor:pointer; user-select:none}
+.switch input{position:absolute; opacity:0; pointer-events:none}
+.switch .sw-track{
+  width:40px; height:24px; border-radius:999px; background:var(--track); border:1px solid var(--border);
+  position:relative; transition:background .15s ease;
+}
+.switch .sw-track::after{
+  content:""; position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:50%;
+  background:var(--surface); box-shadow:0 1px 3px rgba(0,0,0,.25); transition:transform .15s ease;
+}
+.switch input:checked + .sw-track{background:var(--accent)}
+.switch input:checked + .sw-track::after{transform:translateX(16px); background:#fff}
+.switch input:focus-visible + .sw-track{outline:2px solid var(--accent-2); outline-offset:2px}
+
+/* ============ Offer cards ============ */
+.offers-grid{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:18px}
+body.two-offers .offers-grid{grid-template-columns:repeat(2, minmax(0, 1fr))}
+body.two-offers .offer-card[data-offer="2"]{display:none}
+@media (max-width:940px){ .offers-grid, body.two-offers .offers-grid{grid-template-columns:1fr} }
+
+.offer-card{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+  box-shadow:var(--shadow); overflow:hidden; position:relative; padding:0 0 8px;
+}
+.offer-card::before{content:""; display:block; height:5px; background:var(--oa)}
+.offer-card[data-offer="0"]{--oa:var(--a); --oa-soft:var(--a-soft)}
+.offer-card[data-offer="1"]{--oa:var(--b); --oa-soft:var(--b-soft)}
+.offer-card[data-offer="2"]{--oa:var(--c); --oa-soft:var(--c-soft)}
+.offer-head{display:flex; align-items:center; gap:10px; padding:16px 18px 8px; flex-wrap:wrap}
+.badge{
+  display:inline-grid; place-items:center; min-width:26px; height:26px; padding:0 7px; border-radius:8px;
+  font-size:12.5px; font-weight:900; letter-spacing:.02em; color:#fff; background:var(--oa, var(--accent));
+}
+.badge.a{background:var(--a)} .badge.b{background:var(--b)} .badge.c{background:var(--c)}
+.offer-name{
+  flex:1 1 120px; min-width:0; border:none; background:transparent; font-size:17px; font-weight:800; letter-spacing:-.02em;
+  padding:4px 6px; border-radius:8px; border-bottom:1px dashed transparent; outline:none;
+}
+.offer-name:hover{border-bottom-color:var(--border-strong)}
+.offer-name:focus{background:var(--surface-2); border-bottom-color:var(--accent)}
+.win-chips{display:flex; flex-wrap:wrap; gap:5px; width:100%; min-height:0}
+.win-chip{
+  font-size:10.5px; font-weight:800; letter-spacing:.02em; color:var(--good); background:var(--good-soft);
+  border-radius:999px; padding:3px 8px; white-space:nowrap;
+}
+.card-sec{
+  padding:12px 18px 2px; margin-top:6px; font-size:10.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--muted); border-top:1px solid var(--border);
+}
+.card-sec:first-of-type{border-top:none; margin-top:0}
+.field{display:block; padding:7px 18px 4px}
+.field-top{display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:5px}
+.field-label{font-size:13px; font-weight:700; color:var(--text-2)}
+.field-unit{font-size:11px; color:var(--muted); white-space:nowrap}
+.input-wrap{display:flex; align-items:center; border:1px solid var(--border); background:var(--surface-2); border-radius:11px; transition:border-color .12s ease, box-shadow .12s ease}
+.input-wrap:focus-within{border-color:var(--oa, var(--accent)); box-shadow:0 0 0 3px var(--oa-soft, var(--accent-soft))}
+.input-wrap input{
+  flex:1; min-width:0; width:100%; border:none; background:transparent; outline:none; padding:10px 10px; font-size:15.5px;
+  font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:-.01em;
+}
+.input-wrap.has-pre input{padding-left:2px}
+.input-wrap.has-suf input{padding-right:2px}
+.adorn{font-size:12px; font-weight:700; color:var(--muted); white-space:nowrap}
+.adorn.pre{padding-left:11px}
+.adorn.suf{padding-right:11px}
+
+/* ============ Results ============ */
+#results{padding-top:34px}
+.winner-grid{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; margin-bottom:16px}
+@media (max-width:860px){ .winner-grid{grid-template-columns:1fr} }
+.winner-card{
+  background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:16px 17px; box-shadow:var(--shadow-sm);
+  position:relative; overflow:hidden;
+}
+.winner-card::after{content:""; position:absolute; inset:auto -30px -40px auto; width:120px; height:120px; border-radius:50%; background:var(--accent-soft); filter:blur(8px); pointer-events:none}
+.wc-top{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px}
+.wc-metric{font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+.wc-crown{font-size:15px}
+.wc-offer{display:flex; align-items:center; gap:8px; font-size:13.5px; font-weight:700; color:var(--text-2); flex-wrap:wrap}
+.wc-name{overflow-wrap:anywhere}
+.wc-value{font-size:clamp(26px, 3.2vw, 34px); font-weight:850; letter-spacing:-.03em; margin-top:6px; font-variant-numeric:tabular-nums}
+.wc-sub{font-size:12.5px; color:var(--muted); margin-top:3px}
+
+.metric-panels{display:grid; gap:14px; margin-bottom:18px}
+.metric-panel{background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:16px 18px; box-shadow:var(--shadow-sm)}
+.mp-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px}
+.mp-head h3{margin:0; font-size:15.5px; letter-spacing:-.01em}
+.mp-sub{font-size:11.5px; color:var(--muted)}
+.mp-rows{display:grid; gap:8px}
+.mp-row{display:grid; grid-template-columns:minmax(150px, 220px) 1fr minmax(104px, auto); grid-template-areas:"label track val"; align-items:center; gap:12px}
+@media (max-width:620px){
+  .mp-row{grid-template-columns:1fr auto; grid-template-areas:"label val" "track track"; gap:5px 10px}
+}
+.mp-label{grid-area:label; display:flex; align-items:center; gap:7px; min-width:0}
+.mp-name{font-size:13px; font-weight:700; color:var(--text-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.mp-win{font-size:10px; font-weight:900; letter-spacing:.04em; text-transform:uppercase; color:var(--good); background:var(--good-soft); padding:2px 6px; border-radius:6px; white-space:nowrap}
+.mp-track{grid-area:track; height:12px; background:var(--track); border-radius:999px; overflow:hidden}
+.mp-fill{height:100%; border-radius:999px; width:0; transition:width .25s ease}
+.mp-fill.a{background:linear-gradient(90deg, var(--a), color-mix(in srgb, var(--a) 72%, #fff))}
+.mp-fill.b{background:linear-gradient(90deg, var(--b), color-mix(in srgb, var(--b) 72%, #fff))}
+.mp-fill.c{background:linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 72%, #fff))}
+.mp-val{grid-area:val; text-align:right; font-size:14px; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.01em; white-space:nowrap}
+
+/* table */
+.table-card{background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow-sm); overflow:hidden}
+.cmp-table{width:100%; border-collapse:collapse; table-layout:fixed}
+.cmp-table th, .cmp-table td{padding:10px 12px; border-bottom:1px solid var(--border); text-align:right; vertical-align:middle; overflow-wrap:anywhere}
+.cmp-table thead th{background:var(--surface-2); vertical-align:bottom}
+.cmp-table tr:last-child td{border-bottom:none}
+.cmp-table .rowlabel{text-align:left; font-size:13px; font-weight:600; color:var(--text-2); width:36%}
+.cmp-table thead .rowlabel{font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+.cmp-table th.col{width:21.33%}
+.th-inner{display:flex; flex-direction:column; align-items:flex-end; gap:3px}
+.th-top{display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:800; color:var(--text)}
+.th-name{font-size:11px; font-weight:600; color:var(--muted); max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.cmp-table td.val-cell{font-size:13.5px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--text)}
+.cmp-table td.val-cell .cell-flag{display:inline-block; margin-left:4px; font-size:9.5px; font-weight:900; text-transform:uppercase; letter-spacing:.04em; color:var(--good); background:var(--good-soft); border-radius:5px; padding:1px 5px; vertical-align:1px}
+.cmp-table tr.key-row td.val-cell.a{background:var(--a-soft)}
+.cmp-table tr.key-row td.val-cell.b{background:var(--b-soft)}
+.cmp-table tr.key-row td.val-cell.c{background:var(--c-soft)}
+.cmp-table tr.key-row td.rowlabel{background:var(--surface-2)}
+.cmp-table tr.key-row .rowlabel{font-weight:800; color:var(--text)}
+.cmp-table tr.key-row td.val-cell{font-size:15px; font-weight:850}
+.cmp-table tr.sub-row td{color:var(--text-2); font-weight:600; font-size:12.5px}
+.cmp-table tr.sub-row .rowlabel{font-weight:600; color:var(--muted); font-size:12.5px}
+@media (max-width:640px){
+  .cmp-table th, .cmp-table td{padding:8px 5px}
+  .cmp-table .rowlabel{width:31%; font-size:11.5px; padding-left:9px; line-height:1.25}
+  .cmp-table th.col{width:23%}
+  .cmp-table td.val-cell{font-size:11.5px; line-height:1.25}
+  .cmp-table tr.key-row td.val-cell{font-size:12.5px}
+  .cmp-table tr.sub-row td, .cmp-table tr.sub-row .rowlabel{font-size:11px}
+  .th-top{font-size:11.5px; gap:4px; flex-wrap:wrap; justify-content:flex-end}
+  .th-name{font-size:10px}
+  .cmp-table td.val-cell .cell-flag{display:block; margin:2px 0 0; padding:0 3px; font-size:8.5px; width:max-content; margin-left:auto}
+}
+.note{
+  font-size:12.5px; color:var(--muted); margin:12px 2px 0; line-height:1.55;
+}
+.note strong{color:var(--text-2)}
+
+/* ============ Pro upsell ============ */
+#pro{padding-top:38px}
+.pro-card{
+  position:relative; overflow:hidden; border-radius:26px; color:#eef3fb;
+  background:
+    radial-gradient(720px 340px at 92% -10%, rgba(45,212,191,.34), transparent 60%),
+    radial-gradient(620px 320px at 0% 110%, rgba(129,140,248,.32), transparent 55%),
+    #0b1730;
+  border:1px solid #1e3355;
+  box-shadow:0 30px 60px -30px rgba(5, 15, 35, .65);
+  padding:34px clamp(20px, 4vw, 44px);
+  display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:28px; align-items:center;
+}
+@media (max-width:900px){ .pro-card{grid-template-columns:1fr; gap:20px} }
+.pro-kicker{display:inline-flex; align-items:center; gap:8px; font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#5eead4; background:rgba(45,212,191,.14); border:1px solid rgba(45,212,191,.3); border-radius:999px; padding:6px 12px}
+.pro-card h2{font-size:clamp(24px, 3.4vw, 38px); letter-spacing:-.03em; line-height:1.1; margin:14px 0 10px; font-weight:850; color:#fff}
+.pro-card p{margin:0; color:#b9c7e2; font-size:14.5px; max-width:600px}
+.pro-tabs{list-style:none; margin:18px 0 0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px}
+@media (max-width:520px){ .pro-tabs{grid-template-columns:1fr} }
+.pro-tabs li{display:flex; gap:8px; align-items:flex-start; font-size:12.5px; color:#cdd8ec; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.09); border-radius:11px; padding:8px 10px}
+.pro-tabs b{color:#fff; font-weight:800}
+.pro-tabs span.num{font-size:10.5px; font-weight:900; color:#0b1730; background:#5eead4; border-radius:6px; padding:1px 5px; flex:none}
+.pro-cta{
+  display:inline-flex; align-items:center; gap:9px; margin-top:20px; background:#fff; color:#0b1730; font-weight:850; font-size:15px;
+  padding:14px 20px; border-radius:13px; box-shadow:0 14px 30px -14px rgba(0,0,0,.6); transition:transform .06s ease, box-shadow .15s ease;
+}
+.pro-cta:hover{text-decoration:none; transform:translateY(-1px); box-shadow:0 18px 36px -14px rgba(0,0,0,.7)}
+.pro-cta small{font-weight:700; color:#5b6782; font-size:12px}
+.pro-fine{margin-top:12px !important; font-size:12.5px !important; color:#93a4c4 !important}
+.pro-fine code{background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.15); padding:2px 6px; border-radius:6px; color:#fff; font-weight:700}
+.pro-side{position:relative; display:grid; gap:10px}
+.pro-stat{display:flex; justify-content:space-between; align-items:center; gap:12px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:13px; padding:12px 14px}
+.pro-stat span{font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#8fa1c2}
+.pro-stat b{font-size:20px; font-weight:850; letter-spacing:-.02em; color:#fff; font-variant-numeric:tabular-nums}
+.pro-stat em{font-style:normal; font-size:11.5px; color:#6ee7d4; font-weight:700}
+
+/* ============ FAQ / Footer ============ */
+.faq{display:grid; gap:10px; margin-top:10px}
+.faq details{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:0 16px; box-shadow:var(--shadow-sm)}
+.faq summary{cursor:pointer; list-style:none; padding:14px 0; font-size:14.5px; font-weight:750; display:flex; justify-content:space-between; align-items:center; gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+"; font-size:19px; font-weight:600; color:var(--muted); line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq .faq-a{padding:0 0 14px; color:var(--text-2); font-size:13.5px; max-width:85ch}
+.site-footer{border-top:1px solid var(--border); padding:26px 0 46px; color:var(--muted); font-size:12.5px}
+.site-footer .foot-in{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px}
+.site-footer a{color:var(--text-2)}
+.toast{
+  position:fixed; left:50%; bottom:24px; transform:translate(-50%, 16px); opacity:0; pointer-events:none;
+  background:var(--text); color:var(--bg); padding:10px 16px; border-radius:999px; font-size:13px; font-weight:700;
+  box-shadow:var(--shadow); transition:opacity .18s ease, transform .18s ease; z-index:60;
+}
+.toast.show{opacity:1; transform:translate(-50%, 0)}
+
+@media print{
+  .site-header, .toolbar, .theme-btn, #pro, .faq, .site-footer, .toast{display:none !important}
+  body{background:#fff}
+  .offer-card, .winner-card, .metric-panel, .table-card{box-shadow:none}
+}
+</style>
+</head>
+<body id="top">
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="#top" aria-label="OfferLens — Job Offer Comparison Calculator">
+      <span class="brand-mark" aria-hidden="true">OL</span>
+      <span class="brand-name">OfferLens</span>
+      <span class="brand-sub">Job Offer Calculator</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-sm" href="#compare">Compare</a>
+      <a class="hide-sm" href="#results">Results</a>
+      <a class="hide-sm" href="#faq">FAQ</a>
+      <a class="nav-cta" href="#pro">Pro Workbook — $13</a>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle dark or light mode" title="Toggle theme">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="hero">
+      <span class="eyebrow">Free · No signup · 100% in your browser</span>
+      <h1>Which job offer <span class="grad-text">actually pays more?</span></h1>
+      <p class="lede">Compare up to three offers side by side — total compensation, the real hourly rate once your commute is counted, and net value after commuting costs.</p>
+      <div class="hero-chips" aria-hidden="true">
+        <span class="hero-chip"><i class="a"></i>Offer A</span>
+        <span class="hero-chip"><i class="b"></i>Offer B</span>
+        <span class="hero-chip"><i class="c"></i>Offer C</span>
+        <span class="hero-chip">Total Comp</span>
+        <span class="hero-chip">Effective Hourly Rate</span>
+        <span class="hero-chip">Net Value</span>
+      </div>
+    </section>
+
+    <section class="block" id="compare" aria-labelledby="compareTitle">
+      <div class="sec-head">
+        <div>
+          <h2 id="compareTitle">Your offers</h2>
+          <p>Fill in what each employer offered. Everything recalculates instantly.</p>
+        </div>
+        <div class="toolbar">
+          <label class="switch" title="Compare two or three offers">
+            <input type="checkbox" id="threeToggle" checked>
+            <span class="sw-track" aria-hidden="true"></span>
+            <span>Compare 3 offers</span>
+          </label>
+          <button class="btn" id="resetBtn" type="button">↺ Reset</button>
+          <button class="btn" id="shareBtn" type="button">🔗 Copy share link</button>
+        </div>
+      </div>
+      <div class="offers-grid" id="offersGrid"></div>
+    </section>
+
+    <section class="block" id="results" aria-labelledby="resultsTitle">
+      <div class="sec-head">
+        <div>
+          <h2 id="resultsTitle">Head-to-head results</h2>
+          <p id="resultsCount">Comparing 3 offers.</p>
+        </div>
+      </div>
+
+      <div class="winner-grid" id="winnerGrid" aria-live="polite"></div>
+      <div class="metric-panels" id="metricPanels"></div>
+
+      <div class="table-card">
+        <table class="cmp-table" id="cmpTable" aria-label="Full offer comparison breakdown">
+          <thead id="cmpHead"></thead>
+          <tbody id="cmpBody"></tbody>
+        </table>
+      </div>
+      <p class="note"><strong>How the maths works.</strong> Total Comp = base + bonus (base × bonus %) + RSU/stock + signing bonus + 401(k) match (base × match %). Annual work hours = (260 workdays − PTO days) × 8 h. Commute hours = in-office days × 52 weeks × 2 × one-way minutes ÷ 60. <strong>Effective Hourly Rate</strong> = Total Comp ÷ (work hours + commute hours). <strong>Net Value</strong> = Total Comp − (in-office days × 52 × round-trip commute cost per day). Estimates only, not financial or tax advice.</p>
+    </section>
+
+    <section id="pro" aria-labelledby="proTitle">
+      <div class="pro-card">
+        <div>
+          <span class="pro-kicker">Pro workbook · $13 · Excel + Google Sheets</span>
+          <h2 id="proTitle">2027 Job Search &amp; Offer Command Center</h2>
+          <p>Run the whole job search in one workbook: track every application and follow-up, build a STAR interview bank, compare offers with this exact maths, and watch your pipeline KPIs on one dashboard.</p>
+          <ul class="pro-tabs">
+            <li><span class="num">1</span><span><b>Dashboard</b> — applications, interview rate, offers, avg days to progress</span></li>
+            <li><span class="num">2</span><span><b>Application Pipeline</b> — stage dropdowns, deadlines, follow-ups, salary range</span></li>
+            <li><span class="num">3</span><span><b>Interview &amp; STAR Bank</b> — question types, S/T/A/R, key metric, confidence score</span></li>
+            <li><span class="num">4</span><span><b>Offer Comparison</b> — Total Comp, Effective Hourly &amp; Net Value for 3 offers</span></li>
+            <li><span class="num">5</span><span><b>Networking &amp; Contacts</b> — recruiters, referrers, last contact &amp; next follow-up</span></li>
+            <li><span class="num">✓</span><span><b>Ready to use</b> — sample data, dropdowns, conditional formatting, charts</span></li>
+          </ul>
+          <a class="pro-cta" id="proBuyBtn" href="https://cube941.gumroad.com/l/2027-job-search-command-center" target="_blank" rel="noopener">
+            Get the Command Center <small>— $13 · instant download</small>
+          </a>
+          <p class="pro-fine">Launch offer: use code <code>OFFER2027</code> for 25% off ($9.75). 30-day money-back guarantee.</p>
+        </div>
+        <div class="pro-side" aria-hidden="true">
+          <div class="pro-stat"><span>Applications tracked</span><b>100 rows</b></div>
+          <div class="pro-stat"><span>Pipeline KPIs</span><b>4 <em>auto</em></b></div>
+          <div class="pro-stat"><span>Offer comparison</span><b>3 offers <em>same maths</em></b></div>
+          <div class="pro-stat"><span>Works in</span><b>Excel + Sheets</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="faq" aria-labelledby="faqTitle">
+      <div class="sec-head">
+        <div>
+          <h2 id="faqTitle">Offer comparison FAQ</h2>
+          <p>What the numbers include and what they leave out.</p>
+        </div>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>How is total compensation calculated?</summary>
+          <div class="faq-a">Total Compensation = base salary + bonus (base × bonus %) + annual RSU or stock value + signing bonus + employer 401(k) match (base × match %). All values are entered as annual USD amounts; a one-time signing bonus is counted in year one.</div>
+        </details>
+        <details>
+          <summary>What is effective hourly rate and why include commute time?</summary>
+          <div class="faq-a">Effective hourly rate is total compensation divided by the hours you actually commit: (260 workdays − PTO days) × 8 hours + annual commute hours (in-office days × 52 weeks × 2 × one-way commute minutes ÷ 60). It shows what each hour of your life pays, so a higher salary with a long commute can lose to a lower one.</div>
+        </details>
+        <details>
+          <summary>How is net value different from total compensation?</summary>
+          <div class="faq-a">Net value subtracts the annual out-of-pocket commuting cost (in-office days × 52 weeks × round-trip cost per office day) from total compensation. It is the value left after paying to get to work.</div>
+        </details>
+        <details>
+          <summary>Does the calculator include taxes?</summary>
+          <div class="faq-a">No. It compares offers on a pre-tax basis so the numbers stay comparable. Tax differs by country, state and filing status — use the same assumption for every offer. This tool is an estimate, not financial or tax advice.</div>
+        </details>
+        <details>
+          <summary>Is my data sent anywhere?</summary>
+          <div class="faq-a">No. The calculator is a single HTML file with no server, no CDN and no analytics. All calculations run in your browser, and an optional share link encodes your inputs in the URL itself.</div>
+        </details>
+        <details>
+          <summary>Is there a spreadsheet version for the whole job search?</summary>
+          <div class="faq-a">Yes. The <a href="#pro">2027 Job Search &amp; Offer Command Center</a> is a $13 Excel + Google Sheets workbook with 5 tabs: Dashboard, Application Pipeline, Interview &amp; STAR Bank, Offer Comparison and Networking &amp; Contacts. Launch code <code>OFFER2027</code> takes 25% off.</div>
+        </details>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-in">
+    <div>© 2027 OfferLens · Free job offer comparison calculator. Estimates only — not financial, tax or legal advice.</div>
+    <div>Private by design: no signup, no cookies, no tracking. <a href="#pro">Pro workbook — $13</a></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var LETTERS = ['a','b','c'];
+  var NAMES = ['Offer A','Offer B','Offer C'];
+
+  var DEFAULTS = [
+    {name:'Northwind Labs',  base:150000, bonus:10, rsu:25000, signing:10000, match:4, officeDays:3, commuteMin:35, commuteCost:12, pto:20},
+    {name:'Brightline Corp', base:175000, bonus:12, rsu:20000, signing:15000, match:4, officeDays:5, commuteMin:55, commuteCost:20, pto:15},
+    {name:'RemoteFirst Inc.',base:145000, bonus:5,  rsu:0,     signing:0,     match:4, officeDays:0, commuteMin:0,  commuteCost:0,  pto:25}
+  ];
+
+  var FIELDS = [
+    {sec:'Compensation', key:'base',        label:'Base salary',      unit:'per year',              prefix:'$'},
+    {sec:'Compensation', key:'bonus',       label:'Bonus target',     unit:'% of base',             suffix:'%'},
+    {sec:'Compensation', key:'rsu',         label:'RSU / stock',      unit:'annual value',          prefix:'$'},
+    {sec:'Compensation', key:'signing',     label:'Signing bonus',    unit:'one-time',              prefix:'$'},
+    {sec:'Compensation', key:'match',       label:'401(k) match',     unit:'% of base',             suffix:'%'},
+    {sec:'Time & commute', key:'officeDays',  label:'In-office days',   unit:'per week (0–5)',       suffix:'days'},
+    {sec:'Time & commute', key:'commuteMin',  label:'Commute (one way)',unit:'minutes',              suffix:'min'},
+    {sec:'Time & commute', key:'commuteCost', label:'Commute cost',     unit:'round trip / office day', prefix:'$'},
+    {sec:'Time & commute', key:'pto',         label:'Paid time off',    unit:'days per year',        suffix:'days'}
+  ];
+
+  var state = { offers: DEFAULTS.map(function(d){ return Object.assign({}, d); }), three: true };
+  var toastTimer = null;
+
+  function $(sel, root){ return (root || document).querySelector(sel); }
+  function $all(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(ch){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];
+    });
+  }
+
+  function toNum(v){
+    if (typeof v === 'number') return isFinite(v) ? v : 0;
+    var n = parseFloat(String(v == null ? '' : v).replace(/[,$%\s]/g, ''));
+    return isFinite(n) ? n : 0;
+  }
+  function clamp0(n){ return n < 0 ? 0 : n; }
+
+  function fmtMoney(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+  function fmtHourly(n){ return '$' + n.toFixed(2) + '/hr'; }
+  function fmtSigned(n){ return (n >= 0 ? '+' : '−') + '$' + Math.round(Math.abs(n)).toLocaleString('en-US'); }
+
+  function computeOffer(o){
+    var base = clamp0(toNum(o.base));
+    var bonusPct = clamp0(toNum(o.bonus));
+    var rsu = clamp0(toNum(o.rsu));
+    var signing = clamp0(toNum(o.signing));
+    var matchPct = clamp0(toNum(o.match));
+    var officeDays = Math.min(5, clamp0(toNum(o.officeDays)));
+    var commuteMin = clamp0(toNum(o.commuteMin));
+    var commuteCostDay = clamp0(toNum(o.commuteCost));
+    var pto = Math.min(260, clamp0(toNum(o.pto)));
+
+    var bonus = base * bonusPct / 100;
+    var match = base * matchPct / 100;
+    var total = base + bonus + rsu + signing + match;
+
+    var workDays = Math.max(0, 260 - pto);
+    var workHours = workDays * 8;
+    var commuteHours = officeDays * 52 * 2 * commuteMin / 60;
+    var totalHours = workHours + commuteHours;
+    var hourly = totalHours > 0 ? total / totalHours : 0;
+    var commuteAnnual = officeDays * 52 * commuteCostDay;
+    var net = total - commuteAnnual;
+
+    return {
+      base: base, bonus: bonus, rsu: rsu, signing: signing, match: match, total: total,
+      pto: pto, officeDays: officeDays, workHours: workHours, commuteHours: commuteHours,
+      totalHours: totalHours, hourly: hourly, commuteAnnual: commuteAnnual, net: net
+    };
+  }
+
+  var METRICS = [
+    {key:'total',  cardLabel:'Best Total Compensation', panelTitle:'Total Compensation',
+     panelSub:'Base + bonus + RSU + signing + 401(k) match', fmt:fmtMoney, tieTol:0.5},
+    {key:'hourly', cardLabel:'Best Effective Hourly Rate', panelTitle:'Effective Hourly Rate',
+     panelSub:'Total comp ÷ (work hours + commute hours) — time is money', fmt:fmtHourly, tieTol:0.005},
+    {key:'net',    cardLabel:'Best Net Value', panelTitle:'Net Value (after commute cost)',
+     panelSub:'Total comp − annual out-of-pocket commuting cost', fmt:fmtMoney, tieTol:0.5}
+  ];
+
+  function activeIdx(){
+    return state.three ? [0,1,2] : [0,1];
+  }
+
+  function offerDisplayName(i){
+    var nm = String(state.offers[i].name || '').trim();
+    return nm ? NAMES[i] + ' · ' + nm : NAMES[i];
+  }
+
+  function buildOffers(){
+    var grid = $('#offersGrid');
+    var html = '';
+    for (var i = 0; i < 3; i++){
+      var d = state.offers[i];
+      html += '<article class="offer-card" data-offer="' + i + '">';
+      html += '<div class="offer-head">';
+      html += '<span class="badge ' + LETTERS[i] + '" aria-hidden="true">' + LETTERS[i].toUpperCase() + '</span>';
+      html += '<input class="offer-name" data-key="name" data-offer="' + i + '" type="text" value="' + esc(d.name) + '" placeholder="Company / role" aria-label="' + NAMES[i] + ' name" autocomplete="off" maxlength="48">';
+      html += '<div class="win-chips" id="winChips' + i + '"></div>';
+      html += '</div>';
+      var lastSec = null;
+      for (var j = 0; j < FIELDS.length; j++){
+        var f = FIELDS[j];
+        if (f.sec !== lastSec){ html += '<div class="card-sec">' + esc(f.sec) + '</div>'; lastSec = f.sec; }
+        var cls = 'input-wrap' + (f.prefix ? ' has-pre' : '') + (f.suffix ? ' has-suf' : '');
+        html += '<label class="field">';
+        html += '<span class="field-top"><span class="field-label">' + esc(f.label) + '</span><span class="field-unit">' + esc(f.unit) + '</span></span>';
+        html += '<span class="' + cls + '">';
+        if (f.prefix) html += '<span class="adorn pre" aria-hidden="true">' + f.prefix + '</span>';
+        html += '<input data-key="' + f.key + '" data-offer="' + i + '" type="text" inputmode="decimal" value="' + esc(d[f.key]) + '" aria-label="' + NAMES[i] + ' — ' + esc(f.label) + '" autocomplete="off">';
+        if (f.suffix) html += '<span class="adorn suf" aria-hidden="true">' + f.suffix + '</span>';
+        html += '</span></label>';
+      }
+      html += '</article>';
+    }
+    grid.innerHTML = html;
+  }
+
+  function syncInputsFromState(){
+    $all('#offersGrid input').forEach(function(inp){
+      var i = Number(inp.getAttribute('data-offer'));
+      var key = inp.getAttribute('data-key');
+      inp.value = state.offers[i][key];
+    });
+  }
+
+  function computeAll(){
+    return state.offers.map(computeOffer);
+  }
+
+  function findWinners(results, metric){
+    var idxs = activeIdx();
+    var vals = idxs.map(function(i){ return results[i][metric.key]; });
+    var max = Math.max.apply(null, vals);
+    if (!(max > 0)) return {winners: [], max: 0, second: 0};
+    var winners = idxs.filter(function(i){ return Math.abs(results[i][metric.key] - max) <= metric.tieTol; });
+    var others = idxs.filter(function(i){ return winners.indexOf(i) === -1; });
+    var second = others.length ? Math.max.apply(null, others.map(function(i){ return results[i][metric.key]; })) : 0;
+    return {winners: winners, max: max, second: second};
+  }
+
+  function renderWinners(results){
+    var html = '';
+    for (var m = 0; m < METRICS.length; m++){
+      var metric = METRICS[m];
+      var w = findWinners(results, metric);
+      html += '<div class="winner-card">';
+      html += '<div class="wc-top"><span class="wc-metric">' + metric.cardLabel + '</span><span class="wc-crown" aria-hidden="true">👑</span></div>';
+      if (w.winners.length === 0){
+        html += '<div class="wc-offer"><span class="wc-name">—</span></div><div class="wc-value">—</div><div class="wc-sub">Enter an offer to see the winner.</div>';
+      } else {
+        var badges = w.winners.map(function(i){ return '<span class="badge ' + LETTERS[i] + '">' + LETTERS[i].toUpperCase() + '</span>'; }).join('');
+        var names = w.winners.map(function(i){ return offerDisplayName(i); }).join(' & ');
+        html += '<div class="wc-offer">' + badges + '<span class="wc-name">' + esc(names) + '</span></div>';
+        html += '<div class="wc-value">' + metric.fmt(w.max) + '</div>';
+        if (w.winners.length > 1){
+          html += '<div class="wc-sub">Tie at the top.</div>';
+        } else if (w.second > 0){
+          html += '<div class="wc-sub">' + fmtSigned(w.max - w.second) + ' ahead of the next offer</div>';
+        } else {
+          html += '<div class="wc-sub">Only one offer entered</div>';
+        }
+      }
+      html += '</div>';
+    }
+    $('#winnerGrid').innerHTML = html;
+
+    // chips on each offer card
+    for (var i = 0; i < 3; i++){
+      var chips = [];
+      if (activeIdx().indexOf(i) !== -1){
+        for (var k = 0; k < METRICS.length; k++){
+          var wk = findWinners(results, METRICS[k]);
+          if (wk.winners.length && wk.winners.indexOf(i) !== -1){
+            chips.push('<span class="win-chip">★ ' + METRICS[k].cardLabel.replace('Best ', '') + '</span>');
+          }
+        }
+      }
+      var el = document.getElementById('winChips' + i);
+      if (el) el.innerHTML = chips.join('');
+    }
+  }
+
+  function renderPanels(results){
+    var idxs = activeIdx();
+    var html = '';
+    for (var m = 0; m < METRICS.length; m++){
+      var metric = METRICS[m];
+      var w = findWinners(results, metric);
+      var sorted = idxs.slice().sort(function(a, b){ return results[b][metric.key] - results[a][metric.key]; });
+      html += '<div class="metric-panel">';
+      html += '<div class="mp-head"><h3>' + metric.panelTitle + '</h3><span class="mp-sub">' + metric.panelSub + '</span></div>';
+      html += '<div class="mp-rows">';
+      for (var s = 0; s < sorted.length; s++){
+        var i = sorted[s];
+        var val = results[i][metric.key];
+        var pct = w.max > 0 ? Math.max(2, val / w.max * 100) : 0;
+        var isWin = w.winners.indexOf(i) !== -1 && w.max > 0;
+        html += '<div class="mp-row">';
+        html += '<div class="mp-label"><span class="badge ' + LETTERS[i] + '">' + LETTERS[i].toUpperCase() + '</span><span class="mp-name">' + esc(offerDisplayName(i)) + '</span>' + (isWin ? '<span class="mp-win">Best</span>' : '') + '</div>';
+        html += '<div class="mp-track"><div class="mp-fill ' + LETTERS[i] + '" style="width:' + pct.toFixed(1) + '%"></div></div>';
+        html += '<div class="mp-val">' + metric.fmt(val) + '</div>';
+        html += '</div>';
+      }
+      html += '</div></div>';
+    }
+    $('#metricPanels').innerHTML = html;
+  }
+
+  var TABLE_ROWS = [
+    {label:'Base salary',               fmt:function(r){ return fmtMoney(r.base); }},
+    {label:'Bonus (target)',            fmt:function(r){ return fmtMoney(r.bonus); }},
+    {label:'RSU / stock (annual)',      fmt:function(r){ return fmtMoney(r.rsu); }},
+    {label:'Signing bonus',             fmt:function(r){ return fmtMoney(r.signing); }},
+    {label:'401(k) match',              fmt:function(r){ return fmtMoney(r.match); }},
+    {label:'Total Compensation',        key:'total',  keyRow:true},
+    {label:'Paid time off',             fmt:function(r){ return Math.round(r.pto) + ' days'; }, sub:true},
+    {label:'Work hours / year',         fmt:function(r){ return Math.round(r.workHours).toLocaleString('en-US') + ' h'; }, sub:true},
+    {label:'Commute hours / year',      fmt:function(r){ return Math.round(r.commuteHours).toLocaleString('en-US') + ' h'; }, sub:true},
+    {label:'Effective Hourly Rate',     key:'hourly', keyRow:true},
+    {label:'Commute cost / year',       fmt:function(r){ return fmtMoney(r.commuteAnnual); }, sub:true},
+    {label:'Net Value',                 key:'net',    keyRow:true}
+  ];
+
+  function renderTable(results){
+    var idxs = activeIdx();
+    var head = '<tr><th class="rowlabel" scope="col">Metric</th>';
+    for (var n = 0; n < idxs.length; n++){
+      var i = idxs[n];
+      head += '<th class="col" scope="col"><div class="th-inner"><span class="th-top"><span class="badge ' + LETTERS[i] + '">' + LETTERS[i].toUpperCase() + '</span>' + NAMES[i] + '</span><span class="th-name" title="' + esc(state.offers[i].name) + '">' + esc(state.offers[i].name || '—') + '</span></div></th>';
+    }
+    head += '</tr>';
+    $('#cmpHead').innerHTML = head;
+
+    var body = '';
+    for (var r = 0; r < TABLE_ROWS.length; r++){
+      var row = TABLE_ROWS[r];
+      var trCls = row.keyRow ? 'key-row' : (row.sub ? 'sub-row' : '');
+      body += '<tr class="' + trCls + '"><td class="rowlabel">' + row.label + '</td>';
+      var winSet = {};
+      if (row.key){
+        var metric = METRICS.filter(function(mm){ return mm.key === row.key; })[0];
+        var w = findWinners(results, metric);
+        if (w.max > 0) w.winners.forEach(function(i){ winSet[i] = true; });
+      }
+      for (var c = 0; c < idxs.length; c++){
+        var idx = idxs[c];
+        var val = row.key ? METRICS.filter(function(mm){ return mm.key === row.key; })[0].fmt(results[idx][row.key]) : row.fmt(results[idx]);
+        body += '<td class="val-cell ' + LETTERS[idx] + '">' + val + (winSet[idx] ? '<span class="cell-flag">Best</span>' : '') + '</td>';
+      }
+      body += '</tr>';
+    }
+    $('#cmpBody').innerHTML = body;
+  }
+
+  function render(){
+    var results = computeAll();
+    var count = activeIdx().length;
+    document.body.classList.toggle('two-offers', !state.three);
+    $('#resultsCount').textContent = 'Comparing ' + count + ' offers. Everything updates as you type.';
+    renderWinners(results);
+    renderPanels(results);
+    renderTable(results);
+  }
+
+  // ---- events ----
+  $('#offersGrid').addEventListener('input', function(e){
+    var inp = e.target;
+    if (!inp || !inp.getAttribute) return;
+    var key = inp.getAttribute('data-key');
+    if (!key) return;
+    var i = Number(inp.getAttribute('data-offer'));
+    if (key === 'name'){ state.offers[i].name = inp.value; render(); return; }
+    state.offers[i][key] = inp.value === '' ? 0 : toNum(inp.value);
+    render();
+  });
+
+  $('#threeToggle').addEventListener('change', function(e){
+    state.three = e.target.checked;
+    render();
+  });
+
+  $('#resetBtn').addEventListener('click', function(){
+    state.offers = DEFAULTS.map(function(d){ return Object.assign({}, d); });
+    state.three = true;
+    $('#threeToggle').checked = true;
+    syncInputsFromState();
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    render();
+    showToast('Reset to the example offers');
+  });
+
+  function encodeState(){
+    var payload = { o: state.offers, t: state.three ? 1 : 0 };
+    return btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function decodeState(s){
+    try {
+      var b64 = s.replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      var payload = JSON.parse(decodeURIComponent(escape(atob(b64))));
+      if (!payload || !Array.isArray(payload.o) || payload.o.length !== 3) return false;
+      state.offers = payload.o.map(function(x, i){ return Object.assign({}, DEFAULTS[i], x); });
+      state.three = payload.t !== 0;
+      return true;
+    } catch (err){ return false; }
+  }
+
+  $('#shareBtn').addEventListener('click', function(){
+    var url = location.origin + location.pathname + location.search + '#s=' + encodeState();
+    var done = function(){ showToast('Share link copied to clipboard'); };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done, function(){ window.prompt('Copy this link:', url); });
+    } else {
+      window.prompt('Copy this link:', url);
+    }
+    try { history.replaceState(null, '', '#s=' + encodeState()); } catch (err){}
+  });
+
+  function showToast(msg){
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+  }
+
+  // ---- theme ----
+  var themeBtn = $('#themeBtn');
+  function resolvedTheme(){
+    var t = document.documentElement.getAttribute('data-theme');
+    if (t === 'light' || t === 'dark') return t;
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  function applyStoredTheme(){
+    var saved = null;
+    try { saved = localStorage.getItem('offerlens-theme'); } catch (err){}
+    document.documentElement.setAttribute('data-theme', saved === 'light' || saved === 'dark' ? saved : 'auto');
+    themeBtn.textContent = resolvedTheme() === 'dark' ? '☀' : '◐';
+  }
+  themeBtn.addEventListener('click', function(){
+    var next = resolvedTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('offerlens-theme', next); } catch (err){}
+    themeBtn.textContent = next === 'dark' ? '☀' : '◐';
+  });
+
+  // ---- init ----
+  var hash = location.hash || '';
+  if (hash.indexOf('#s=') === 0){
+    if (decodeState(hash.slice(3))) $('#threeToggle').checked = state.three;
+  }
+  applyStoredTheme();
+  buildOffers();
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://94cube-sys.github.io/job-offer-comparison-calculator/sitemap.xml
