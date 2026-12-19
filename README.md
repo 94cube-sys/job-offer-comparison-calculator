@@ -35,7 +35,7 @@ Outputs:
 
 Running the whole job search? The **2027 Job Search & Offer Command Center** ($13, Excel + Google Sheets) has 5 formula-driven tabs: Dashboard, Application Pipeline, Interview & STAR Bank, Offer Comparison, Networking & Contacts.
 
-→ **https://cube941.gumroad.com/l/2027-job-search-command-center** — launch code `OFFER2027` for 25% off ($9.75).
+→ **https://cube941.gumroad.com/l/2027-job-search-command-center/OFFER2027** — discount link (code `OFFER2027` applied automatically, 25% off → $9.75).
 
 ## Files
 
